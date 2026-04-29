@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Battle Creek Job Listings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            padding: 30px 20px;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            opacity: 0.95;
+            line-height: 1.5;
+        }
+        
+        .stats {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+            text-align: center;
+            color: white;
+        }
+        
+        .stats-number {
+            font-size: 48px;
+            font-weight: 700;
+            display: block;
+        }
+        
+        .stats-label {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .job-category {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .category-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .category-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-right: 15px;
+        }
+        
+        .manufacturing { background: #e3f2fd; }
+        .healthcare { background: #fce4ec; }
+        .retail { background: #f3e5f5; }
+        .government { background: #e8f5e9; }
+        .seasonal { background: #fff3e0; }
+        .trades { background: #e0f2f1; }
+        
+        .category-title {
+            font-size: 22px;
+            color: #333;
+            font-weight: 700;
+        }
+        
+        .job-section {
+            margin-bottom: 20px;
+        }
+        
+        .job-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .section-label {
+            font-size: 13px;
+            text-transform: uppercase;
+            color: #666;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        
+        .section-content {
+            font-size: 15px;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .pay-range {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 5px;
+        }
+        
+        .apply-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .apply-link {
+            color: #2a5298;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 15px;
+            background: #f5f7fa;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            border-left: 3px solid #2a5298;
+        }
+        
+        .apply-link:hover {
+            background: #e8ecf1;
+            transform: translateX(5px);
+        }
+        
+        .hot-tip {
+            background: #fff8e1;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 0 10px 10px 0;
+            margin-top: 15px;
+        }
+        
+        .hot-tip-label {
+            font-weight: 700;
+            color: #f57c00;
+            margin-bottom: 5px;
+        }
+        
+        .hot-tip-text {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+        
+        .resources {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .resources-title {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .resource-category {
+            margin-bottom: 20px;
+        }
+        
+        .resource-category:last-child {
+            margin-bottom: 0;
+        }
+        
+        .resource-category-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2a5298;
+            margin-bottom: 10px;
+        }
+        
+        .resource-list {
+            list-style: none;
+        }
+        
+        .resource-list li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+            font-size: 15px;
+            color: #555;
+        }
+        
+        .resource-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4caf50;
+            font-weight: bold;
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            border-radius: 15px;
+            padding: 30px 25px;
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .cta-title {
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .cta-text {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: #ee5a6f;
+            padding: 16px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        footer {
+            text-align: center;
+            color: rgba(255,255,255,0.8);
+            padding: 20px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .disclaimer {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            font-size: 13px;
+            color: rgba(255,255,255,0.7);
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 26px;
+            }
+            
+            .subtitle {
+                font-size: 16px;
+            }
+            
+            .stats-number {
+                font-size: 36px;
+            }
+            
+            .job-category {
+                padding: 20px;
+            }
+            
+            .category-title {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Battle Creek Job Listings</h1>
+            <p class="subtitle">Find your next opportunity in Battle Creek, Marshall, and Calhoun County</p>
+        </header>
+        
+        <div class="stats">
+            <span class="stats-number">9,000+</span>
+            <span class="stats-label">Active Job Openings in Our Area</span>
+        </div>
+        
+        <!-- Manufacturing -->
+        <div class="job-category">
+            <div class="category-header">
+                <div class="category-icon manufacturing">🏭</div>
+                <h2 class="category-title">Manufacturing & Factory Work</h2>
+            </div>
+            
+            <div class="job-section">
+                <div class="section-label">Who is Hiring</div>
+                <div class="section-content">Resource MFG, local factories, WK Kellogg Co</div>
+            </div>
+            
+            <div class="job-section">
+                <div class="section-label">Positions Available</div>
+                <div class="section-content">Factory workers, production laborers, MIG welders, maintenance technicians, assemblers, packers</div>
+            </div>
+            
+            <div class="job-section">
+                <div class="section-label">Pay Range</div>
+                <div class="pay-range">$15 - $30+ per hour</div>
+            </div>
+            
+            <div class="job-section">
+                <div class="section-label">Where to Apply</div>
+                <div class="apply-links">
+                    <a href="https://indeed.com" class="apply-link" target="_blank">indeed.com - Search Battle Creek manufacturing</a>
+                    <a href="https://resourcemfg.com" class="apply-link" target="_blank">resourcemfg.com - Battle Creek location</a>
+                    <a href="https://jobs.wkkellogg.com" class="apply-link" target="_blank">jobs.wkkellogg.com - WK Kellogg positions</a>
+                </div>
+            </div>
+            
+            <div class="hot-tip">
+                <div class="hot-tip-label">Hot Tip</div>
+                <div class="hot-tip-text">Manufacturing jobs often offer benefits, overtime opportunities, and pathways to promotion. Many companies hire permanently after a 90-day probationary period.</div>
+            </div>
+        </div>
+        
+        <!-- Healthcare -->
+        <div class="job-category">
+            <div class="category-header">
+                <div class="category-icon healthcare">🏥</div>
+                <h2 class="category-title">Healthcare & Medical</h2>
+            </div>
+            
+            <div class="job-section">
+                <div class="section-label">Who is Hiring</div>
+                <div class="section-content">Bronson Battle Creek Hospital, Bronson Behavioral Health, Grace Health, Calhoun County Medical Care Facility</div>
+            </div>
+            
+            <div class="job-section">
+                <div class="section-label">Positions Available</div>
+                <div class="section-content">Nurses (RN, LPN), nursing assistants, behavioral health professionals, medical technicians, patient care assistants</div>
+            </div>
+            
+            <div class="job-section">
+                <div class="section-label">Pay Range</div>
+                <div class="pay-range">$18 - $45+ per hour</div>
+            </div>
+            
+            <div class="job-section">
+                <div class="section-label">Where to Apply</div>
+                <div class="apply-links">
+                    <a href="https://bronsonhealth.com/careers" class="apply-link" target="_blank">bronsonhealth.com/careers</a>
+                    <a href="https://gracehealth.org" class="apply-link" target="_blank">gracehealth.org</a>
+                    <a href="https://ccmcf.com/employment" class="apply-link" target="_blank">ccmcf.com/employment</a>
+                </div>
+            </div>
+            
+            <div class="hot-tip">
+                <div class="hot-tip-label">Hot Tip</div>
+                <div class="hot-tip-text">Healthcare offers stability, strong benefits, and opportunities for advancement. Many employers offer tuition reimbursement for further education.</div>
+            </div>
+        </div>
+        
+        <!-- Retail -->
+        <div class="job-category">
+            <div class="category-header">
+                <div class="category-icon retail">🛍️</div>
+                <h2 class="category-title">Retail & Customer Service</h2>
+            </div>
+            
+            <div class="job-section">
+                <div class="section-label">Who is Hiring</div>
+                <div class="section-content">Major retailers, local shops, restaurants, service businesses throughout Battle Creek and Marshall</div>
+            </div>
+            
+            <div class="job-section">
+                <div class="section-label">Positions Available</div>
+                <div class="section-content">Sales associates, cashiers, customer service representatives, store managers, servers, delivery drivers</div>
+            </div>
+            
+            <div class="job-section">
+                <div class="section-label">Pay Range</div>
+                <div class="pay-range">$13 - $20+ per hour</div>
+            </div>
+            
+            <div class="job-section">
+                <div class="section-label">Where to Apply</div>
+                <div class="apply-links">
+                    <a href="https://indeed.com" class="apply-link" target="_blank">indeed.com - Search retail Battle Creek</a>
+                    <a href="https://snagajob.com" class="apply-link" target="_blank">snagajob.com - Hourly positions</a>
+                </div>
+            </div>
+            
+            <div class="hot-tip">
+                <div class="hot-tip-label">Hot Tip</div>
+                <div class="hot-tip-text">Retail jobs offer flexible scheduling, making them great for students, parents, or anyone needing work-life balance.</div>
+            </div>
+        </div>
+        
+        <!-- Government -->
+        <div class="job-category">
+            <div class="category-header">
+                <div class="category-icon government">🏛️</div>
+                <h2 class="category-title">Government & Public Service</h2>
+            </div>
+            
+            <div class="job-section">
+                <div class="section-label">Who is Hiring</div>
+                <div class="section-content">City of Battle Creek, Calhoun County, State of Michigan, Calhoun County Jail</div>
+            </div>
+            
+            <div class="job-section">
+                <div class="section-label">Positions Available</div>
+                <div class="section-content">Police officers, firefighters (recruiting for Fall 2026), administrative staff, road maintenance workers, corrections officers, eligibility specialists</div>
+            </div>
+            
+            <div class="job-section">
+                <div class="section-label">Pay Range</div>
+                <div class="pay-range">$22,893 - $44,304 annually</div>
+            </div>
+            
+            <div class="job-section">
+                <div class="section-label">Where to Apply</div>
+                <div class="apply-links">
+                    <a href="https://governmentjobs.com/careers/battlecreekmi" class="apply-link" target="_blank">governmentjobs.com/careers/battlecreekmi</a>
+                    <a href="https://governmentjobs.com/careers/calhouncountymi" class="apply-link" target="_blank">governmentjobs.com/careers/calhouncountymi</a>
+                    <a href="https://governmentjobs.com/careers/michigan" class="apply-link" target="_blank">governmentjobs.com/careers/michigan</a>
+                </div>
+            </div>
+            
+            <div class="hot-tip">
+                <div class="hot-tip-label">Hot Tip</div>
+                <div class="hot-tip-text">Government jobs offer excellent benefits, job security, and pension plans. Many positions qualify for Public Service Loan Forgiveness.</div>
+            </div>
+        </div>
+        
+        <!-- Seasonal -->
+        <div class="job-category">
+            <div class="category-header">
+                <div class="category-icon seasonal">☀️</div>
+                <h2 class="category-title">Seasonal & Summer Jobs</h2>
+            </div>
+            
+            <div class="job-section">
+                <div class="section-label">Who is Hiring</div>
+                <div class="section-content">City of Battle Creek Recreation Department, Michigan State Parks, local camps and pools</div>
+            </div>
+            
+            <div class="job-section">
+                <div class="section-label">Positions Available</div>
+                <div class="section-content">Camp counselors, lifeguards, customer service representatives, park workers, summer activity assistants</div>
+            </div>
+            
+            <div class="job-section">
+                <div class="section-label">Pay Range</div>
+                <div class="pay-range">$15.50+ per hour</div>
+            </div>
+            
+            <div class="job-section">
+                <div class="section-label">Where to Apply</div>
+                <div class="apply-links">
+                    <a href="https://battlecreekmi.gov" class="apply-link" target="_blank">battlecreekmi.gov - Recreation Department</a>
+                    <a href="https://michigan.gov/dnr" class="apply-link" target="_blank">michigan.gov/dnr - State park jobs</a>
+                </div>
+            </div>
+            
+            <div class="hot-tip">
+                <div class="hot-tip-label">Hot Tip</div>
+                <div class="hot-tip-text">Seasonal jobs are perfect for students, teachers on summer break, or anyone wanting extra income. Many lead to year-round opportunities.</div>
+            </div>
+        </div>
+        
+        <!-- Skilled Trades -->
+        <div class="job-category">
+            <div class="category-header">
+                <div class="category-icon trades">🔧</div>
+                <h2 class="category-title">Skilled Trades & Technical</h2>
+            </div>
+            
+            <div class="job-section">
+                <div class="section-label">Who is Hiring</div>
+                <div class="section-content">Local manufacturers, construction companies, maintenance contractors</div>
+            </div>
+            
+            <div class="job-section">
+                <div class="section-label">Positions Available</div>
+                <div class="section-content">Maintenance technicians, welders, electricians, HVAC technicians, equipment operators</div>
+            </div>
+            
+            <div class="job-section">
+                <div class="section-label">Pay Range</div>
+                <div class="pay-range">$20 - $35+ per hour</div>
+            </div>
+            
+            <div class="job-section">
+                <div class="section-label">Where to Apply</div>
+                <div class="apply-links">
+                    <a href="https://kellogg.edu" class="apply-link" target="_blank">kellogg.edu - Workforce training programs</a>
+                    <a href="https://indeed.com" class="apply-link" target="_blank">indeed.com - Search skilled trades Battle Creek</a>
+                </div>
+            </div>
+            
+            <div class="hot-tip">
+                <div class="hot-tip-label">Hot Tip</div>
+                <div class="hot-tip-text">Skilled trades are in high demand. Many employers will train the right candidate or help pay for certification programs.</div>
+            </div>
+        </div>
+        
+        <!-- Resources -->
+        <div class="resources">
+            <h2 class="resources-title">Job Search Resources</h2>
+            
+            <div class="resource-category">
+                <div class="resource-category-title">Local Help</div>
+                <ul class="resource-list">
+                    <li>Kellogg Community College Student Employment Services - Free job search assistance for students and alumni</li>
+                    <li>Michigan Works! - Career counseling, resume help, training programs</li>
+                    <li>Marshall District Library - Job search resources and computer access</li>
+                </ul>
+            </div>
+            
+            <div class="resource-category">
+                <div class="resource-category-title">Online Job Boards</div>
+                <ul class="resource-list">
+                    <li>indeed.com</li>
+                    <li>ziprecruiter.com</li>
+                    <li>snagajob.com (hourly work)</li>
+                    <li>glassdoor.com</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <h2 class="cta-title">Need Help With Your Job Search?</h2>
+            <p class="cta-text">I help small business owners and job seekers connect with opportunities in Battle Creek and Calhoun County.</p>
+            <a href="https://stusutherland.com/contact" class="cta-button">Get In Touch</a>
+        </div>
+        
+        <footer>
+            <p>Built for Battle Creek, Marshall, and Calhoun County job seekers</p>
+            <div class="disclaimer">
+                Job listings and pay ranges are based on current market research and are subject to change. Please verify all details directly with employers before applying.
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
